@@ -49,5 +49,12 @@ public static class Trees
     private static void InsertMiddle(int[] sortedNumbers, int first, int last, BinarySearchTree bst)
     {
         // TODO Start Problem 5
+        if (first > last) //stop if nothing left
+            return;
+        
+        int middle = (first + last) / 2; //find middle number
+        bst.Insert(sortedNumbers[middle]); //insert middle number in to search binary tree
+        InsertMiddle(sortedNumbers, first, middle - 1, bst);//repeat for numbers before middle
+        InsertMiddle(sortedNumbers, middle + 1, last, bst);//repeat for numbers after millde
     }
 }

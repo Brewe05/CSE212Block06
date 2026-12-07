@@ -81,6 +81,12 @@ public class BinarySearchTree : IEnumerable<int>
     private void TraverseBackward(Node? node, List<int> values)
     {
         // TODO Problem 3
+        if (node is not null)//check if node exists
+        {
+            TraverseBackward(node.Right, values);//check right side get largest value
+            values.Add(node.Data);//add value from right to list
+            TraverseBackward(node.Left, values); //check left side
+        }
     }
 
     /// <summary>
